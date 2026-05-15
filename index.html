@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sherlock's Life</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #2f2a86;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            background: #071230;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #6c63ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .nav-btn {
+            background: #6c63ff;
+            color: white;
+            border: none;
+            padding: 16px 26px;
+            border-radius: 18px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 40px 35px 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-left {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 300px;
+        }
+
+        .cartoon-img {
+            width: 100%;
+            max-width: 450px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .hero h1 {
+            font-size: 62px;
+            line-height: 1.05;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 span {
+            color: #7778ff;
+        }
+
+        .hero p {
+            font-size: 22px;
+            line-height: 1.8;
+            color: #d4d4d4;
+            max-width: 650px;
+            margin-bottom: 45px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 70px;
+        }
+
+        .buy-btn {
+            background: #6c63ff;
+            border: none;
+            color: white;
+            padding: 22px 50px;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: 0.3s;
+
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-btn {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 22px 40px;
+            font-size: 24px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .feature-btn:hover {
+            background: #6c63ff;
+            border-color: #6c63ff;
+        }
+
+        /* CARD */
+
+        .card-section {
+            padding: 0 35px 80px;
+        }
+
+        .card {
+            width: 100%;
+            background: #071230;
+            border-radius: 40px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-box {
+            width: 95px;
+            height: 95px;
+            background: #6c63ff;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+        }
+
+        .card h2 {
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 20px;
+            color: #cfcfcf;
+            line-height: 1.7;
+        }
+
+        /* DIGITAL JOURNEY SECTION */
+
+        .digital-journey {
+            background: #1a1a1a;
+            padding: 100px 35px;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .journey-content h2 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .journey-content p {
+            font-size: 22px;
+            color: #b0b0b0;
+            max-width: 900px;
+            line-height: 1.8;
+            margin: 0 auto;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .buy-btn,
+            .feature-btn {
+                width: 100%;
+            }
+
+            .cartoon-img {
+                max-width: 320px;
+            }
+
+            .card {
+                border-radius: 30px;
+            }
+
+            .digital-journey {
+                padding: 60px 25px;
+                min-height: auto;
+            }
+
+            .journey-content h2 {
+                font-size: 42px;
+                margin-bottom: 25px;
+            }
+
+            .journey-content p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo-box">
+
+            <div class="logo">SL</div>
+
+            <div class="brand">
+                Sherlock's <br> Life
+            </div>
+
+        </div>
+
+        <a href="Homepage.html" class="nav-btn">
+            Get Started
+        </a>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <!-- LEFT -->
+
+        <div class="hero-left">
+
+            <h1>
+                SMART GAME,<br>
+                <span>SAFE KIDS</span>
+            </h1>
+
+            <p>
+                Stay connected with your loved ones using a smarter,
+                faster, and more secure monitoring platform.
+            </p>
+
+            
+
+        </div>
+
+        <!-- RIGHT IMAGE -->
+
+        <div class="hero-right">
+
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="cartoon" class="cartoon-img">
+
+        </div>
+
+    </section>
+
+    <!-- CARD SECTION -->
+
+    <section class="card-section">
+
+        <div class="card">
+
+            <div class="icon-box">
+                ☁
+            </div>
+
+            <h2>Cloud Monitoring</h2>
+
+            <p>
+                Monitor devices securely in real-time with advanced
+                protection, live activity tracking, and smart alerts.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- DIGITAL JOURNEY SECTION -->
+
+    <section class="digital-journey">
+        <div class="journey-content">
+            <h2>Start Your Digital Journey</h2>
+            <p>
+                Access secure systems, smart services, digital storage, live monitoring and intelligent
+                assistant features in one place.
+            </p>
+        </div>
+    </section>
+
+</body>
+
+</html>
